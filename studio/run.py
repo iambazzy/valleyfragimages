@@ -104,7 +104,7 @@ if __name__ == '__main__':
     ov = json.load(open(os.path.join(ROOT, 'studio', 'overrides.json')))
     index = json.loads(get('https://valleyfragrances.com/search-index.json'))
     skip, recut = set(ov['needs_photo']), set(ov['recut'])
-    todo = [(r['h'], str(r.get('i') or '-'), r['h'] in recut) for r in index if r['h'] not in done and r['h'] not in skip]
+    todo = [(r['h'], str(r.get('i') or ''), r['h'] in recut) for r in index if r['h'] not in done and r['h'] not in skip]
     print(len(index), 'products,', len(done), 'done,', len(todo), 'to do', flush=True)
     failed, n = {}, 0
     with ProcessPoolExecutor(os.cpu_count() or 2) as ex:
