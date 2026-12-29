@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main # a queued run must start from what the last one finished
           filter: blob:none
           sparse-checkout: studio
       - uses: actions/setup-python@v5

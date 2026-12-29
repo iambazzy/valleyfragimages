@@ -92,7 +92,7 @@ def save(done, msg):
     git('add', '--sparse', 'studio.json', 'v2')
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode == 0: return
     git('commit', '-q', '-m', msg)
-    git('pull', '-q', '--rebase', 'origin', 'main')
+    git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'main')
     git('push', '-q', 'origin', 'HEAD:main')
 
 
